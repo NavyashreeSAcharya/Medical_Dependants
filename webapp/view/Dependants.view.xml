@@ -1,0 +1,347 @@
+<mvc:View
+    controllerName="dependants.employeedependants.controller.Dependants"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+>
+    <ObjectPageLayout
+        id="objectPageLayout"
+        useIconTabBar="true"
+        selectedSection="{dependant>/selectedSection}"
+        navigate=".onSectionNavigate"
+        upperCaseAnchorBar="false"
+    >
+        <sections>
+            <!-- SECTION / TAB 1: EMPLOYEE VIEW -->
+            <ObjectPageSection
+                id="secEmployee"
+                titleUppercase="false"
+                title="My Records"
+            >
+                <subSections>
+                    <ObjectPageSubSection
+                        id="subSecEmployee"
+                        showTitle="false"
+                    >
+                        <blocks>
+                            <m:VBox
+                                id="vboxEmployeeHeader"
+                                width="100%"
+                            >
+                                <!-- Employee ObjectHeader (matches reference Outstation view) -->
+                                <m:ObjectHeader
+                                    id="ohEmployeeInfo"
+                                    title="{dependant>/empName}"
+                                    titleLevel="H2"
+                                    intro="{dependant>/designation}"
+                                    responsive="true"
+                                    class="sapUiSmallMarginBottom"
+                                >
+                                    <m:attributes>
+                                        <m:ObjectAttribute
+                                            id="attrEmpCode"
+                                            title="Employee Code"
+                                            text="{dependant>/empCode}"
+                                        />
+                                        <m:ObjectAttribute
+                                            id="attrEmail"
+                                            title="Email"
+                                            text="{dependant>/email}"
+                                        />
+                                        <m:ObjectAttribute
+                                            id="attrEmpDept"
+                                            title="Department"
+                                            text="{dependant>/department}"
+                                        />
+                                    </m:attributes>
+                                </m:ObjectHeader>
+
+                                <m:Table
+                                    id="tblEmployeeDependants"
+                                    width="100%"
+                                    inset="false"
+                                    items="{dependant>/myDependants}"
+                                    noDataText="No dependants found. Click 'Add Dependant' to add one."
+                                >
+                                    <m:headerToolbar>
+                                        <m:OverflowToolbar
+                                            id="otbEmployeeHeader"
+                                        >
+                                            <m:content>
+                                                <m:Title
+                                                    id="titleEmployeeDependants"
+                                                    text="My Dependants"
+                                                    level="H2"
+                                                />
+                                                <m:ToolbarSpacer
+                                                    id="spacerEmployeeHeader"
+                                                />
+                                                <m:Button
+                                                    id="btnAddDependantEmployee"
+                                                    text="Add Dependant"
+                                                    icon="sap-icon://add"
+                                                    type="Emphasized"
+                                                    press=".onAddDependant"
+                                                />
+                                            </m:content>
+                                        </m:OverflowToolbar>
+                                    </m:headerToolbar>
+                                    <m:columns>
+                                        <m:Column
+                                            id="colEmpDepName"
+                                            width="5rem"
+                                        >
+                                            <m:Text
+                                                id="txtColEmpDepName"
+                                                text="Dependant Name"
+                                            />
+                                        </m:Column>
+                                        <m:Column
+                                            id="colEmpRelationship"
+                                            width="5rem"
+                                        >
+                                            <m:Text
+                                                id="txtColEmpRelationship"
+                                                text="Relationship"
+                                            />
+                                        </m:Column>
+                                        <m:Column
+                                            id="colEmpDob"
+                                            width="5rem"
+                                        >
+                                            <m:Text
+                                                id="txtColEmpDob"
+                                                text="Date of Birth"
+                                            />
+                                        </m:Column>
+                                        <m:Column
+                                            id="colEmpAction"
+                                            hAlign="Center"
+                                            width="6rem"
+                                        >
+                                            <m:Text
+                                                id="txtColEmpAction"
+                                                text="Action"
+                                            />
+                                        </m:Column>
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem
+                                            id="itemEmployeeDependant"
+                                            vAlign="Middle"
+                                        >
+                                            <m:cells>
+                                                <m:Text
+                                                    id="oidEmpDepName"
+                                                    text="{dependant>DEPNAME}"
+                                                />
+                                                <m:Text
+                                                    id="txtEmpRelationship"
+                                                    text="{dependant>RELATIONTYPE}"
+                                                />
+                                                <m:Text
+                                                    id="txtEmpDob"
+                                                    text="{
+                                                        path: 'dependant>DOB',
+                                                        type: 'sap.ui.model.type.Date',
+                                                        formatOptions: {
+                                                            source: { pattern: 'yyyy-MM-dd' },
+                                                            pattern: 'dd-MM-yyyy'
+                                                        }
+                                                    }"
+                                                />
+                                                <m:Button
+                                                    id="btnDeleteEmpDependant"
+                                                    icon="sap-icon://delete"
+                                                    type="Transparent"
+                                                    tooltip="Delete dependant"
+                                                    press=".onDeleteDependant"
+                                                />
+                                            </m:cells>
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+                            </m:VBox>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- SECTION / TAB 2: HR VIEW -->
+            <ObjectPageSection
+                id="secHR"
+                titleUppercase="false"
+                title="All Employee Records (HR)"
+                visible="{dependant>/isHR}"
+            >
+                <subSections>
+                    <ObjectPageSubSection
+                        id="subSecHR"
+                        showTitle="false"
+                    >
+                        <blocks>
+                            <m:VBox
+                                id="vbHRSection"
+                                width="100%"
+                            >
+                                <!-- 1. Search Employee Bar at the top -->
+                                <m:Toolbar
+                                    id="tbHRSearch"
+                                    design="Transparent"
+                                    style="Clear"
+                                    class="sapUiMediumMarginTop sapUiMediumMarginBottom"
+                                >
+                                    <m:Label
+                                        id="lblHREmpSearch"
+                                        text="Search Employee:"
+                                        labelFor="hrEmployeeValueHelpInput"
+                                    />
+                                    <m:Input
+                                        id="hrEmployeeValueHelpInput"
+                                        width="22rem"
+                                        value="{dependant>/hrSearchText}"
+                                        placeholder="Select employee"
+                                        showValueHelp="true"
+                                        valueHelpOnly="true"
+                                        showClearIcon="true"
+                                        valueHelpRequest=".onEmployeeValueHelp"
+                                        change=".onEmployeeSearchChange"
+                                        liveChange=".onClearEmployeeSearch"
+                                    />
+                                </m:Toolbar>
+
+                                <!-- Selected Employee ObjectHeader (matches reference Outstation view) -->
+                                <m:ObjectHeader
+                                    id="ohEmployeeHRInfo"
+                                    title="{dependant>/hrSelectedEmployee/ename}"
+                                    titleLevel="H2"
+                                    intro="{dependant>/hrSelectedEmployee/designation}"
+                                    visible="{= !!${dependant>/hrSelectedEmployee/Pernr} }"
+                                    responsive="true"
+                                    class="sapUiSmallMarginBottom"
+                                >
+                                    <m:attributes>
+                                        <m:ObjectAttribute
+                                            id="attrHREmpCode"
+                                            title="Employee Code"
+                                            text="{dependant>/hrSelectedEmployee/Pernr}"
+                                        />
+                                        <m:ObjectAttribute
+                                            id="attrHREmpEmail"
+                                            title="Email"
+                                            text="{= ${dependant>/hrSelectedEmployee/email} ? ${dependant>/hrSelectedEmployee/email}.toUpperCase() : '' }"
+                                        />
+                                        <m:ObjectAttribute
+                                            id="attrHREmpDept"
+                                            title="Department"
+                                            text="{dependant>/hrSelectedEmployee/department}"
+                                        />
+                                    </m:attributes>
+                                </m:ObjectHeader>
+
+                                <!-- 2. HR Dependants Table below -->
+                                <m:Table
+                                    id="tblHRDependants"
+                                    width="100%"
+                                    inset="false"
+                                    items="{dependant>/hrDependants}"
+                                    noDataText="Select an employee above to view dependant records."
+                                >
+                                    <m:headerToolbar>
+                                        <m:OverflowToolbar id="otbHRHeader">
+                                            <m:content>
+                                                <m:Title
+                                                    id="titleHRDependants"
+                                                    text="All Employees &amp; Dependants"
+                                                    level="H2"
+                                                />
+                                                <m:ToolbarSpacer
+                                                    id="spacerHRHeader"
+                                                />
+                                                <m:Button
+                                                    id="btnAddDependantHR"
+                                                    text="Add Dependant"
+                                                    icon="sap-icon://add"
+                                                    type="Emphasized"
+                                                    enabled="{= !!${dependant>/hrSelectedEmployee/Pernr} }"
+                                                    press=".onAddDependantHR"
+                                                />
+                                            </m:content>
+                                        </m:OverflowToolbar>
+                                    </m:headerToolbar>
+                                    <m:columns>
+                                        <m:Column id="colHRDepName" width="5rem">
+                                            <m:Text
+                                                id="txtColHRDepName"
+                                                text="Dependant Name"
+                                            />
+                                        </m:Column>
+                                        <m:Column id="colHRRelationship"  width="5rem">
+                                            <m:Text
+                                                id="txtColHRRelationship"
+                                                text="Relationship"
+                                            />
+                                        </m:Column>
+                                        <m:Column id="colHRDob"  width="5rem">
+                                            <m:Text
+                                                id="txtColHRDob"
+                                                text="Date of Birth"
+                                            />
+                                        </m:Column>
+                                        <m:Column
+                                            id="colHRAction"
+                                            hAlign="Center"
+                                            width="6rem"
+                                        >
+                                            <m:Text
+                                                id="txtColHRAction"
+                                                text="Action"
+                                            />
+                                        </m:Column>
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem
+                                            id="itemHRDependant"
+                                            vAlign="Middle"
+                                        >
+                                            <m:cells>
+                                                <m:Text
+                                                    id="txtHRDepName"
+                                                    text="{dependant>DEPNAME}"
+                                                />
+                                                <m:Text
+                                                    id="txtHRRelationship"
+                                                    text="{dependant>RELATIONTYPE}"
+                                                />
+                                                <m:Text
+                                                    id="txtHRDob"
+                                                    text="{
+                                                        path: 'dependant>DOB',
+                                                        type: 'sap.ui.model.type.Date',
+                                                        formatOptions: {
+                                                            source: { pattern: 'yyyy-MM-dd' },
+                                                            pattern: 'dd-MM-yyyy'
+                                                        }
+                                                    }"
+                                                />
+                                                <m:Button
+                                                    id="btnDeleteHRDependant"
+                                                    icon="sap-icon://delete"
+                                                    type="Transparent"
+                                                    tooltip="Delete dependant"
+                                                    press=".onDeleteDependant"
+                                                />
+                                            </m:cells>
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+                            </m:VBox>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>
