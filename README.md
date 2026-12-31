@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ## Application Details
 |               |
 | ------------- |
@@ -39,3 +40,7 @@ Employee Dependants Management
 1. Active NodeJS LTS (Long Term Support) version and associated supported NPM version.  (See https://nodejs.org)
 
 
+=======
+# Medical_Dependants
+Application to manage employee dependants
+>>>>>>> origin/main
