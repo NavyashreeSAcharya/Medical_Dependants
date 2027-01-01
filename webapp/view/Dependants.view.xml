@@ -9,7 +9,7 @@
     <ObjectPageLayout
         id="objectPageLayout"
         useIconTabBar="true"
-        selectedSection="{dependant>/selectedSection}"
+        selectedSection="{dependants>/selectedSection}"
         navigate=".onSectionNavigate"
         upperCaseAnchorBar="false"
     >
@@ -33,9 +33,9 @@
                                 <!-- Employee ObjectHeader (matches reference Outstation view) -->
                                 <m:ObjectHeader
                                     id="ohEmployeeInfo"
-                                    title="{dependant>/empName}"
+                                    title="{dependants>/empName}"
                                     titleLevel="H2"
-                                    intro="{dependant>/designation}"
+                                    intro="{dependants>/designation}"
                                     responsive="true"
                                     class="sapUiSmallMarginBottom"
                                 >
@@ -43,17 +43,17 @@
                                         <m:ObjectAttribute
                                             id="attrEmpCode"
                                             title="Employee Code"
-                                            text="{dependant>/empCode}"
+                                            text="{dependants>/empCode}"
                                         />
                                         <m:ObjectAttribute
                                             id="attrEmail"
                                             title="Email"
-                                            text="{dependant>/email}"
+                                            text="{dependants>/email}"
                                         />
                                         <m:ObjectAttribute
                                             id="attrEmpDept"
                                             title="Department"
-                                            text="{dependant>/department}"
+                                            text="{dependants>/department}"
                                         />
                                     </m:attributes>
                                 </m:ObjectHeader>
@@ -62,7 +62,7 @@
                                     id="tblEmployeeDependants"
                                     width="100%"
                                     inset="false"
-                                    items="{dependant>/myDependants}"
+                                    items="{dependants>/myDependants}"
                                     noDataText="No dependants found. Click 'Add Dependant' to add one."
                                 >
                                     <m:headerToolbar>
@@ -135,16 +135,16 @@
                                             <m:cells>
                                                 <m:Text
                                                     id="oidEmpDepName"
-                                                    text="{dependant>DEPNAME}"
+                                                    text="{dependants>DEPNAME}"
                                                 />
                                                 <m:Text
                                                     id="txtEmpRelationship"
-                                                    text="{dependant>RELATIONTYPE}"
+                                                    text="{dependants>RELATIONTYPE}"
                                                 />
                                                 <m:Text
                                                     id="txtEmpDob"
                                                     text="{
-                                                        path: 'dependant>DOB',
+                                                        path: 'dependants>DOB',
                                                         type: 'sap.ui.model.type.Date',
                                                         formatOptions: {
                                                             source: { pattern: 'yyyy-MM-dd' },
@@ -174,7 +174,7 @@
                 id="secHR"
                 titleUppercase="false"
                 title="All Employee Records (HR)"
-                visible="{dependant>/isHR}"
+                visible="{dependants>/isHR}"
             >
                 <subSections>
                     <ObjectPageSubSection
@@ -201,7 +201,7 @@
                                     <m:Input
                                         id="hrEmployeeValueHelpInput"
                                         width="22rem"
-                                        value="{dependant>/hrSearchText}"
+                                        value="{dependants>/hrSearchText}"
                                         placeholder="Select employee"
                                         showValueHelp="true"
                                         valueHelpOnly="true"
@@ -215,10 +215,10 @@
                                 <!-- Selected Employee ObjectHeader (matches reference Outstation view) -->
                                 <m:ObjectHeader
                                     id="ohEmployeeHRInfo"
-                                    title="{dependant>/hrSelectedEmployee/ename}"
+                                    title="{dependants>/hrSelectedEmployee/ename}"
                                     titleLevel="H2"
-                                    intro="{dependant>/hrSelectedEmployee/designation}"
-                                    visible="{= !!${dependant>/hrSelectedEmployee/Pernr} }"
+                                    intro="{dependants>/hrSelectedEmployee/designation}"
+                                    visible="{= !!${dependants>/hrSelectedEmployee/Pernr} }"
                                     responsive="true"
                                     class="sapUiSmallMarginBottom"
                                 >
@@ -226,17 +226,17 @@
                                         <m:ObjectAttribute
                                             id="attrHREmpCode"
                                             title="Employee Code"
-                                            text="{dependant>/hrSelectedEmployee/Pernr}"
+                                            text="{dependants>/hrSelectedEmployee/Pernr}"
                                         />
                                         <m:ObjectAttribute
                                             id="attrHREmpEmail"
                                             title="Email"
-                                            text="{= ${dependant>/hrSelectedEmployee/email} ? ${dependant>/hrSelectedEmployee/email}.toUpperCase() : '' }"
+                                            text="{= ${dependants>/hrSelectedEmployee/email} ? ${dependants>/hrSelectedEmployee/email}.toUpperCase() : '' }"
                                         />
                                         <m:ObjectAttribute
                                             id="attrHREmpDept"
                                             title="Department"
-                                            text="{dependant>/hrSelectedEmployee/department}"
+                                            text="{dependants>/hrSelectedEmployee/department}"
                                         />
                                     </m:attributes>
                                 </m:ObjectHeader>
@@ -246,7 +246,7 @@
                                     id="tblHRDependants"
                                     width="100%"
                                     inset="false"
-                                    items="{dependant>/hrDependants}"
+                                    items="{dependants>/hrDependants}"
                                     noDataText="Select an employee above to view dependant records."
                                 >
                                     <m:headerToolbar>
@@ -265,7 +265,7 @@
                                                     text="Add Dependant"
                                                     icon="sap-icon://add"
                                                     type="Emphasized"
-                                                    enabled="{= !!${dependant>/hrSelectedEmployee/Pernr} }"
+                                                    enabled="{= !!${dependants>/hrSelectedEmployee/Pernr} }"
                                                     press=".onAddDependantHR"
                                                 />
                                             </m:content>
@@ -309,16 +309,16 @@
                                             <m:cells>
                                                 <m:Text
                                                     id="txtHRDepName"
-                                                    text="{dependant>DEPNAME}"
+                                                    text="{dependants>DEPNAME}"
                                                 />
                                                 <m:Text
                                                     id="txtHRRelationship"
-                                                    text="{dependant>RELATIONTYPE}"
+                                                    text="{dependants>RELATIONTYPE}"
                                                 />
                                                 <m:Text
                                                     id="txtHRDob"
                                                     text="{
-                                                        path: 'dependant>DOB',
+                                                        path: 'dependants>DOB',
                                                         type: 'sap.ui.model.type.Date',
                                                         formatOptions: {
                                                             source: { pattern: 'yyyy-MM-dd' },

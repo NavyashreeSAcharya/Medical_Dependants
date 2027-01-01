@@ -6,8 +6,15 @@
         title="Select Employee"
         contentWidth="45rem"
         contentHeight="25rem"
+        growing="true"
+        growingThreshold="50"
         noDataText="No matching employees found."
-        items="{dependant>/hrEmployeePool}"
+        items="{
+            path: 'employeeService>/ZC_EmployeeValueHelp',
+            parameters: {
+                select: 'Emp_Code,Emp_name,Emp_Desg,Emp_email,Department'
+            }
+        }"
         search=".onValueHelpSearch"
         liveChange=".onValueHelpSearch"
         confirm=".onValueHelpConfirm"
@@ -26,9 +33,9 @@
         <items>
             <ColumnListItem id="employeeList" type="Active">
                 <cells>
-                    <ObjectIdentifier id="oiVHEmpCode" title="{dependant>Pernr}" />
-                    <Text id="txtVHEmpName" text="{dependant>ename}" />
-                    <Text id="txtVHDesignation" text="{dependant>designation}" />
+                    <ObjectIdentifier id="oiVHEmpCode" title="{employeeService>Emp_Code}" />
+                    <Text id="txtVHEmpName" text="{employeeService>Emp_name}" />
+                    <Text id="txtVHDesignation" text="{employeeService>Emp_Desg}" />
                 </cells>
             </ColumnListItem>
         </items>

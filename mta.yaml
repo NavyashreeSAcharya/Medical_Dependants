@@ -85,7 +85,7 @@ resources:
         - binding-secret
         - x509
       tenant-mode: dedicated
-      xsappname: dependantsemployeedependants-${org}-${space}
+      xsappname: dependantsemployeedependants
     path: ./xs-security.json
     service: xsuaa
     service-name: dependantsemployeedependants-xsuaa-service

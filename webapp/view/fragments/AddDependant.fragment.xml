@@ -20,25 +20,25 @@
                     <Label id="lblEmployeeId" text="Employee ID" required="true" />
                     <Input
                         id="inpEmployeeId"
-                        value="{dialog>/employeeId}"
+                        value="{dependants>/dependant/employeeId}"
                         placeholder="e.g. EMP002"
-                        editable="false"/>
+                        editable="false" />
 
                     <Label id="lblEmployeeName" text="Employee Name" required="true" />
                     <Input
                         id="inpEmployeeName"
-                        value="{dialog>/employeeName}"
+                        value="{dependants>/dependant/employeeName}"
                         placeholder="e.g. Priya Nair"
-                        editable="false"/>
+                        editable="false" />
 
                     <Label id="lblDependantName" text="Dependant Name" required="true" />
                     <Input
                         id="inpDependantName"
-                        value="{dialog>/dependantName}"
+                        value="{dependants>/dependant/dependantName}"
                         placeholder="Enter full name" />
 
                     <Label id="lblRelationship" text="Relationship" required="true" />
-                    <Select id="selRelationship" selectedKey="{dialog>/relationship}">
+                    <Select id="selRelationship" selectedKey="{dependants>/dependant/relationship}">
                         <core:Item id="itemRelSelf" key="Self" text="Self" />
                         <core:Item id="itemRelHusband" key="Husband" text="Husband" />
                         <core:Item id="itemRelWife" key="Wife" text="Wife" />
@@ -51,7 +51,7 @@
                     <Label id="lblDob" text="Date of Birth" required="true" />
                     <DatePicker
                         id="dpDob"
-                        value="{dialog>/dob}"
+                        value="{dependants>/dependant/dob}"
                         valueFormat="yyyy-MM-dd"
                         displayFormat="dd MMM yyyy"
                         placeholder="Select date" />
